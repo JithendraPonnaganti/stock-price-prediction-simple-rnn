@@ -40,6 +40,8 @@ def load_data(ticker, start, end):
     df = yf.download(ticker, start=start, end=end, progress=False)
     if df.empty:
         raise ValueError("No data downloaded. Check ticker and date range.")
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
     return df[["Close"]].reset_index()
 
 
